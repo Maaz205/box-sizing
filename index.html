@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+           body {
+           font-family: Arial, sans-serif;
+            gap: 10px;
+            background-color: whitesmoke;
+        }
+
+        #box {
+            width: 150px;
+            height: 100px;
+            border: none;
+            background: lightgray;
+            transition: 0.3s;
+            max-width: 90vw;
+            max-height: 60vh;   
+        }
+ h1{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: xx-large;
+ }
+
+        input[type="range"] {
+            width: 250px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 20px;
+            cursor: pointer;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #333;
+        }
+    
+        @media (max-width: 480px) {
+            #box {
+                max-width: 95vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Box Sizing</h1>
+    <div id="box"></div><br><br>
+    <label for="horizontal"  >Horizontal</label>
+    <input type="range"min="0" max="500" id="h" placeholder="height (px)"><br><br>
+
+<label for="vertical" >Vertical</label>
+<input type="range"  placeholder= "width (px)" id="v" min="0" max="500"><br><br>
+
+<label for="color" >Color</label>
+<input type="color" id="c"><br><br>
+
+<button onclick="show()" id="btn">Click</button> 
+<script>
+        function show () {
+    let box = document.getElementById('box')
+ let h = document.getElementById('h').value
+ let v = document.getElementById('v').value
+ let c = document.getElementById('c').value
+console.log(h);
+console.log(v);
+console.log(c);
+
+ box.style.backgroundColor = c;
+ 
+ box.style.width = h + 'px';
+ box.style.height = v + 'px';
+  }
+    </script>
+</body>
+</html>
